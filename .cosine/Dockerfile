@@ -1,6 +1,5 @@
-# Discourse Development Environment for Cosine
-# This uses the official Discourse development image with adaptations for CX
-
+FROM ubuntu:latest
+# Discourse Development Environment
 FROM discourse/discourse_dev:release
 
 USER root
@@ -28,5 +27,5 @@ RUN ln -sf /src /workspace/discourse
 USER discourse
 WORKDIR /workspace/discourse
 
-# Keep container running without starting full boot (we'll do that interactively)
+# Keep container running without starting full boot
 CMD ["tail", "-f", "/dev/null"]
