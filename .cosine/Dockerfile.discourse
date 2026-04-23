@@ -1,0 +1,34 @@
+# Discourse Development Environment for CX
+# This extends the official Discourse dev image for use in Cosine
+
+FROM discourse/discourse_dev:release
+
+USER root
+
+# Install any additional tools for CX environment
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    vim \
+    nano \
+    htop \
+    && rm -rf /var/lib/apt/lists/*
+
+# Set up workspace
+RUN mkdir -p /workspace/discourse && \
+    chown -R discourse:discourse /workspace && \
+    ln -sf /src /workspace/discourse || true
+
+# Set environment variables
+ENV RAILS_ENV=development
+ENV DISCOURSE_DEV_HOSTS=localhost,0.0.0.0
+ENV UNICORN_BIND_ALL=true
+ENV PGUSER=discourse
+ENV PGPASSWORD=discourse
+ENV PGHOST=localhost
+ENV REDIS_URL=redis://localhost:6379
+
+# Don't run the full boot as entrypoint - we'll do it interactively
+# Just keep the container running
+USER discourse
+WORKDIR /workspace/discourse
+
+CMD ["tail", "-f", "/dev/null"]
